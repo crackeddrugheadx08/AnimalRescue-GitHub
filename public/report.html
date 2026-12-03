@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/paw-pin.svg">
+    <title>New Report - Animal Rescue</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <img class="logo-icon" src="/paw-pin.svg" alt="">
+                Animal Rescue
+            </a>
+            <nav class="nav" id="nav">
+                <a href="/" class="nav-link">Browse</a>
+                <a href="/report" class="nav-link active" id="nav-report">Report an Animal</a>
+                <a href="/my-reports" class="nav-link" id="nav-my-reports">My Reports</a>
+                <a href="/login" class="nav-link" id="nav-login">Log In</a>
+                <a href="/signup" class="nav-link" id="nav-signup">Sign Up</a>
+                <button class="btn btn-primary btn-sm" id="btn-logout" style="display: none;">Log Out</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="report-form-container">
+                <div class="card">
+                    <div class="card-body" >
+                        <div class="report-form-header">
+                            <h1>Report an Animal</h1>
+                            <p>Share information about a stray, lost pet, or sighting</p>
+                        </div>
+
+                        <div id="alert-container"></div>
+
+                        <form id="report-form" novalidate enctype="multipart/form-data">
+                            <section class="form-section">
+                                <h2>Animal details</h2>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="report_type">Report Type <span style="color: var(--danger);">*</span>
+                                        </label>
+                                        <select id="report_type" name="report_type" required>
+                                            <option value="">Select report type</option>
+                                            <option value="stray">Stray Animal</option>
+                                            <option value="lost">Lost Pet</option>
+                                            <option value="sighting">Sighting</option>
+                                        </select>
+                                        <div class="error-message" id="report_type-error">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="animal_type">Animal Type <span style="color: var(--danger);">*</span>
+                                        </label>
+                                        <input type="text" id="animal_type" name="animal_type" required placeholder="e.g., Brown campus dog" maxlength="100">
+                                        <div class="error-message" id="animal_type-error">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="description">Description <span style="color: var(--danger);">*</span>
+                                    </label>
+                                    <textarea id="description" name="description" required placeholder="e.g., Tan dog with a white paw, resting near the CMRIT library." maxlength="2000"></textarea>
+                                    <div class="error-message" id="description-error">
+                                    </div>
+                                    <small style="color: var(--text-muted);">Maximum 2000 characters</small>
+                                </div>
+                            </section>
+                            <section class="form-section">
+                                <h2>Location</h2>
+                                <div class="location-grid">
+                                    <div class="form-group">
+                                        <label for="landmark">Landmark / Location <span style="color: var(--danger);">*</span>
+                                        </label>
+                                        <input type="text" id="landmark" name="landmark" required placeholder="CMRIT main gate, near the security cabin" maxlength="200">
+                                        <div class="error-message" id="landmark-error">
+                                        </div>
+                                    </div>
+                                    <div class="map-controls">
+                                        <button type="button" class="btn btn-outline sighting-control" id="open-map" aria-controls="sighting-map" aria-expanded="false">Mark where you saw the animal</button>
+                                        <div id="sighting-map" aria-label="Sighting location map" hidden>
+                                        </div>
+                                        <small id="pin-message" role="status"></small>
+                                        <button type="button" class="btn btn-outline" id="remove-pin" hidden>Remove pin</button>
+                                        <input type="hidden" name="latitude" id="latitude" disabled>
+                                        <input type="hidden" name="longitude" id="longitude" disabled>
+                                        <div class="error-message" id="pin-error">
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="form-section">
+                                <h2>Photo</h2>
+                                <div class="form-group">
+                                    <p class="photo-hint">Optional · Add a photo to help others recognize the animal.</p>
+                                    <div class="file-upload" id="file-upload">
+                                        <input type="file" class="file-upload-input" id="photo" name="photo" accept="image/jpeg,image/png">
+                                        <label class="file-upload-label" for="photo">
+                                            <svg class="file-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                                <polyline points="21 15 16 10 5 21"/>
+                                            </svg>
+                                            <span class="file-upload-text">Click to upload or drag and drop</span>
+                                            <span class="file-upload-hint">JPG or PNG, up to 5 MB</span>
+                                        </label>
+                                        <div class="file-preview" id="file-preview">
+                                            <img id="preview-image" alt="Preview">
+                                            <div class="file-preview-name" id="preview-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="error-message" id="photo-error">
+                                    </div>
+                                </div>
+                            </section>
+                            <div class="d-flex gap-2" style="margin-top: 8px;">
+                                <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-submit" style="flex: 1;">Submit Report</button>
+                                <a href="/" class="btn btn-secondary btn-block btn-lg" style="flex: 1;">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Animal Rescue Phase 1 &mdash; College Project</p>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.initReport();
+        });
+    </script>
+</body>
+</html>

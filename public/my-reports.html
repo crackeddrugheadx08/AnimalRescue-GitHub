@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/paw-pin.svg">
+    <title>My Reports - Animal Rescue</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <img class="logo-icon" src="/paw-pin.svg" alt="">
+                Animal Rescue
+            </a>
+            <nav class="nav" id="nav">
+                <a href="/" class="nav-link">Browse</a>
+                <a href="/report" class="nav-link" id="nav-report">Report an Animal</a>
+                <a href="/my-reports" class="nav-link active" id="nav-my-reports">My Reports</a>
+                <a href="/login" class="nav-link" id="nav-login">Log In</a>
+                <a href="/signup" class="nav-link" id="nav-signup">Sign Up</a>
+                <button class="btn btn-primary btn-sm" id="btn-logout" style="display: none;">Log Out</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="my-reports-header">
+                <div>
+                    <h1 class="my-reports-title">My Reports</h1>
+                    <p class="rescuer-access-status" id="rescuer-access-status" hidden></p>
+                </div>
+                <a href="/report" class="btn btn-primary">New Report</a>
+            </div>
+
+            <div id="alert-container"></div>
+
+            <div id="reports-container">
+                <div class="reports-list" id="reports-list"></div>
+            </div>
+
+            <dialog class="card history-dialog" id="history-modal" aria-labelledby="history-title">
+                <div class="card-header">
+                    <h3 id="history-title" style="margin: 0;">Status History</h3>
+                </div>
+                <div class="card-body" id="history-list"></div>
+                <div class="card-footer">
+                    <button class="btn btn-secondary" id="close-history">Close</button>
+                </div>
+            </dialog>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <h3>No reports yet</h3>
+                <p>You haven't submitted any reports yet. Start by reporting an animal in your area.</p>
+                <a href="/report" class="btn btn-primary btn-lg">Report an Animal</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Animal Rescue Phase 1 &mdash; College Project</p>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.initMyReports();
+        });
+    </script>
+</body>
+</html>

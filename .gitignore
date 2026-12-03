@@ -1,0 +1,22 @@
+node_modules/
+uploads/
+sessions/
+session/
+*.session
+*.session.json
+cookies*.txt
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+*.log
+.DS_Store
+
+# SQLite database files, rollback journals, and WAL sidecars
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

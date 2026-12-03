@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/paw-pin.svg">
+    <title>Animal Rescue - Browse Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <img class="logo-icon" src="/paw-pin.svg" alt="">
+                Animal Rescue
+            </a>
+            <nav class="nav" id="nav">
+                <a href="/" class="nav-link active">Browse</a>
+                <a href="/report" class="nav-link" id="nav-report">Report an Animal</a>
+                <a href="/my-reports" class="nav-link" id="nav-my-reports">My Reports</a>
+                <a href="/login" class="nav-link" id="nav-login">Log In</a>
+                <a href="/signup" class="nav-link" id="nav-signup">Sign Up</a>
+                <button class="btn btn-primary btn-sm" id="btn-logout" style="display: none;">Log Out</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-heading">
+                <h1>Animal reports</h1>
+                <a href="/report" class="btn btn-primary">Report an animal</a>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter reports by rescue status">
+                <button type="button" id="filter-all" aria-pressed="true">All <span id="count-all">…</span>
+                </button>
+                <button type="button" id="filter-open" aria-pressed="false">Open <span id="count-open">…</span>
+                </button>
+                <button type="button" id="filter-claimed" aria-pressed="false">Claimed <span id="count-claimed">…</span>
+                </button>
+                <button type="button" id="filter-in_progress" aria-pressed="false">In Progress <span id="count-in_progress">…</span>
+                </button>
+                <button type="button" id="filter-resolved" aria-pressed="false">Resolved <span id="count-resolved">…</span>
+                </button>
+            </div>
+            <p id="filtered-empty" class="empty-state" hidden>No reports with this status. Select All to browse other reports.</p>
+            <div id="alert-container"></div>
+
+            <div id="reports-container">
+                <div class="reports-list" id="reports-list"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m10.24 10.24l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M18.36 5.64l1.41-1.41"/>
+                </svg>
+                <h3>No reports yet</h3>
+                <p>Be the first to report an animal in your area. Your report helps others stay informed and can help animals in need.</p>
+                <a href="/report" class="btn btn-primary btn-lg">Report an Animal</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Animal Rescue Phase 1 &mdash; College Project</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Page-specific initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            App.initBrowse();
+        });
+    </script>
+</body>
+</html>

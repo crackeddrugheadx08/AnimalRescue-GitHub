@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/paw-pin.svg">
+    <title>Report Details - Animal Rescue</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <img class="logo-icon" src="/paw-pin.svg" alt="">
+                Animal Rescue
+            </a>
+            <nav class="nav" id="nav">
+                <a href="/" class="nav-link">Browse</a>
+                <a href="/report" class="nav-link" id="nav-report">Report an Animal</a>
+                <a href="/my-reports" class="nav-link" id="nav-my-reports">My Reports</a>
+                <a href="/login" class="nav-link" id="nav-login">Log In</a>
+                <a href="/signup" class="nav-link" id="nav-signup">Sign Up</a>
+                <button class="btn btn-primary btn-sm" id="btn-logout" style="display: none;">Log Out</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="report-detail">
+                <a href="/" class="btn btn-outline btn-sm mb-2">← Back to Browse</a>
+                <article id="report-detail" hidden>
+                    <div class="report-detail-header">
+                        <span class="report-type-badge" id="report-type-badge"></span>
+                        <h1 class="report-detail-title" id="report-title"></h1>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="detail-key">
+                            <section class="card card-body sighting-card">
+                                <h2>Last seen</h2>
+                                <strong id="last-landmark">
+                                </strong>
+                                <time id="last-time">
+                                </time>
+                                <a id="directions" target="_blank" rel="noopener noreferrer" hidden>Open directions</a>
+                            </section>
+                            <div class="report-status-bar">
+                                <div class="report-status-summary">
+                                    <h2>Rescue status</h2>
+                                    <div class="report-status-meta">
+                                        <span class="status-badge" id="report-status-badge"></span>
+                                        <a class="report-history-link" id="report-history-link" hidden>View Status History</a>
+                                    </div>
+                                    <p class="report-assignment" id="report-assignment" hidden>
+                                    </p>
+                                </div>
+                                <button class="btn btn-primary" id="rescuer-action" type="button" hidden>
+                                </button>
+                                <p class="report-action-error" id="rescuer-message" role="alert">
+                                </p>
+                            </div>
+                        </div>
+                        <img class="report-detail-image" id="report-image" style="display: none;" alt="Report photo">
+                    </div>
+                    <section class="card card-body sighting-card" id="timeline-section" hidden>
+                        <h2>Sightings timeline</h2>
+                        <ol id="timeline">
+                        </ol>
+                    </section>
+                    <section id="rescue-timeline-section" class="card card-body sighting-card" hidden>
+                        <h2>Rescue status history</h2>
+                        <ol id="rescue-timeline">
+                        </ol>
+                        <p id="history-note">
+                        </p>
+                    </section>
+                    <details class="card card-body sighting-card" id="add-sighting" hidden>
+                        <summary>I saw this animal too</summary>
+                        <form id="sighting-form">
+                            <label for="sighting-landmark">Landmark</label>
+                            <input id="sighting-landmark" placeholder="CMRIT main gate, near the security cabin" type="text" name="landmark" maxlength="200" required>
+                            <label for="seen-at">When did you see the animal?</label>
+                            <input id="seen-at" type="datetime-local" name="seen_at" required>
+                            <button type="button" class="btn btn-outline sighting-control" id="open-map" aria-controls="sighting-map" aria-expanded="false">Mark where you saw the animal</button>
+                                <div id="sighting-map" aria-label="Sighting location map" hidden></div>
+                                <small id="pin-message" role="status"></small>
+                                <button type="button" class="btn btn-outline" id="remove-pin" hidden>Remove pin</button>
+                                <input type="hidden" name="latitude" id="latitude" disabled>
+                                <input type="hidden" name="longitude" id="longitude" disabled>
+
+                            <p role="alert" id="sighting-error"></p>
+                            <button type="submit" class="btn btn-primary" id="save-sighting">Save sighting</button>
+                        </form>
+                    </details>
+
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="report-detail-section">
+                                <div class="report-detail-label">Animal Type</div>
+                                <div class="report-detail-value" id="report-animal-type"></div>
+                            </div>
+
+                            <div class="report-detail-section">
+                                <div class="report-detail-label">Original landmark</div>
+                                <div class="report-detail-value" id="report-landmark-detail"></div>
+
+                            </div>
+
+                            <div class="report-detail-section">
+                                <div class="report-detail-label">Description</div>
+                                <div class="report-detail-value" id="report-description"></div>
+                            </div>
+
+                            <div class="report-detail-section">
+                                <div class="report-detail-label">Reported On</div>
+                                <div class="report-detail-value" id="report-date-detail"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Loading state -->
+            <div class="empty-state" id="loading-state">
+                <div class="spinner" style="margin: 0 auto 16px;"></div>
+                <p>Loading report...</p>
+            </div>
+
+            <!-- Error state -->
+            <div class="empty-state" id="error-state" style="display: none;">
+                <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="15" y1="9" x2="9" y2="15"/>
+                    <line x1="9" y1="9" x2="15" y2="15"/>
+                </svg>
+                <h3>Report not found</h3>
+                <p>The report you're looking for doesn't exist or has been removed.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Animal Rescue Phase 1 &mdash; College Project</p>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.initReportDetail();
+        });
+    </script>
+</body>
+</html>

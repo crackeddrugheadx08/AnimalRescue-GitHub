@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/paw-pin.svg">
+    <title>Sign Up - Animal Rescue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <img class="logo-icon" src="/paw-pin.svg" alt="">
+                Animal Rescue
+            </a>
+            <nav class="nav" id="nav">
+                <a href="/" class="nav-link">Browse</a>
+                <a href="/report" class="nav-link" id="nav-report">Report an Animal</a>
+                <a href="/my-reports" class="nav-link" id="nav-my-reports">My Reports</a>
+                <a href="/login" class="nav-link" id="nav-login">Log In</a>
+                <a href="/signup" class="nav-link active" id="nav-signup">Sign Up</a>
+                <button class="btn btn-primary btn-sm" id="btn-logout" style="display: none;">Log Out</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="auth-container">
+                <div class="card auth-card">
+                    <div class="auth-header"><img class="auth-mark" src="/paw-pin.svg" alt="">
+                        <h1>Create Account</h1>
+                        <p>Join the community to help animals in need</p>
+                    </div>
+
+                    <div id="alert-container"></div>
+
+                    <form id="signup-form" novalidate>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+                            <div class="error-message" id="email-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required autocomplete="new-password" placeholder="••••••••" minlength="6">
+                            <div class="error-message" id="password-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required autocomplete="new-password" placeholder="••••••••">
+                            <button class="btn btn-outline btn-sm" type="button" id="toggle-password" aria-controls="password confirmPassword">Show password</button>
+                            <div class="error-message" id="confirm-error"></div>
+                        </div>
+
+                        <fieldset class="form-group signup-choice">
+                            <legend>How would you like to help?</legend>
+                            <label>
+                                <input type="radio" name="signup_choice" value="report" checked>
+                                <span>Report animals</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="signup_choice" value="request_rescuer"
+                                       aria-labelledby="rescuer-choice-title" aria-describedby="rescuer-choice-help">
+                                <span>
+                                    <span id="rescuer-choice-title">Request rescuer access</span>
+                                    <span class="signup-choice-help" id="rescuer-choice-help">You can report animals right away. Rescuer actions become available after approval.</span>
+                                </span>
+                            </label>
+                        </fieldset>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-submit">Create Account</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="/login">Log in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Animal Rescue Phase 1 &mdash; College Project</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.initSignup();
+        });
+    </script>
+</body>
+</html>
